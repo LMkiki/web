@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(cd d:\\\\作业\\\\web\\\\backend; $env:DATABASE_URL='mysql+pymysql://root:Yyc060501@127.0.0.1:3306/move_car?charset=utf8mb4'; $env:DEEPSEEK_API_KEY='sk-3f3c13d3bc724160ace850a04f9ca3f2'; $env:ADMIN_TOKEN='123456'; py main.py 2>&1)",
+      "PowerShell(Write-Host \"=== 创建会话 ===\"; $r = Invoke-RestMethod -Uri http://127.0.0.1:8000/api/chat/session -Method POST; $sid = $r.data.session_id; Write-Host \"session_id: $sid\"; Write-Host \"`n=== 发送: 浙A12345 ===\"; $body = @{session_id=$sid; content=\"浙A12345\"} | ConvertTo-Json; $r2 = Invoke-RestMethod -Uri http://127.0.0.1:8000/api/chat/message -Method POST -ContentType \"application/json\" -Body $body; Write-Host \"reply: $\\($r2.data.reply\\)\"; Write-Host \"status: $\\($r2.data.status\\)  finished: $\\($r2.data.is_finished\\)\"; Write-Host \"`n=== 发送: 是的 ===\"; $body2 = @{session_id=$sid; content=\"是的\"} | ConvertTo-Json; $r3 = Invoke-RestMethod -Uri http://127.0.0.1:8000/api/chat/message -Method POST -ContentType \"application/json\" -Body $body2; Write-Host \"reply: $\\($r3.data.reply\\)\"; Write-Host \"status: $\\($r3.data.status\\)  finished: $\\($r3.data.is_finished\\)\")",
+      "PowerShell(Stop-Process -Name \"python\" -Force -ErrorAction SilentlyContinue)",
+      "PowerShell(Set-Location d:\\\\作业\\\\web\\\\backend; $env:DATABASE_URL='mysql+pymysql://root:Yyc060501@127.0.0.1:3306/move_car?charset=utf8mb4'; $env:DEEPSEEK_API_KEY='sk-3f3c13d3bc724160ace850a04f9ca3f2'; $env:ADMIN_TOKEN='123456'; py main.py)",
+      "PowerShell($r1 = Invoke-WebRequest -Uri \"http://127.0.0.1:8000/chat.html\" -UseBasicParsing; Write-Host \"chat.html: $\\($r1.StatusCode\\) \\($\\($r1.Content.Length\\) bytes\\)\"; $r2 = Invoke-WebRequest -Uri \"http://127.0.0.1:8000/admin.html\" -UseBasicParsing; Write-Host \"admin.html: $\\($r2.StatusCode\\) \\($\\($r2.Content.Length\\) bytes\\)\"; $r3 = Invoke-WebRequest -Uri \"http://127.0.0.1:8000/api/chat/session\" -Method POST -UseBasicParsing; Write-Host \"API: $\\($r3.StatusCode\\)\")"
+    ],
+    "additionalDirectories": [
+      "d:\\��ҵ\\web\\backend"
+    ]
+  }
+}
