@@ -149,7 +149,7 @@
     <div class="navbar-title">移车助手管理后台</div>
     <div class="navbar-right">
       <label>password</label>
-      <input v-model="token" placeholder="输入 password" @change="onTokenChange">
+      <input v-model="token" placeholder="输入 password" @change="onTokenChange" @keyup.enter="onTokenChange">
     </div>
   </div>
   <div class="page-content">
@@ -315,11 +315,16 @@ const app = createApp({
     }
 
     async function api(url, opts) {
-      const res = await fetch(API_BASE + url, { headers: headers(), ...opts });
-      if (res.status === 401) { ElementPlus.ElMessage.error('Token 无效或未提供'); return null; }
-      const json = await res.json();
-      if (json.code !== 0) { ElementPlus.ElMessage.error(json.message || '请求失败'); return null; }
-      return json.data;
+      try {
+        const res = await fetch(API_BASE + url, { headers: headers(), ...opts });
+        if (res.status === 401) { ElementPlus.ElMessage.error('Token 无效或未提供'); return null; }
+        const json = await res.json();
+        if (json.code !== 0) { ElementPlus.ElMessage.error(json.message || '请求失败'); return null; }
+        return json.data;
+      } catch (e) {
+        ElementPlus.ElMessage.error('网络异常，请检查服务器是否运行');
+        return null;
+      }
     }
 
     async function loadSessions(page) {
@@ -400,7 +405,7 @@ const app = createApp({
     });
 
     onMounted(() => {
-      if (token.value) { loadSessions(1); loadTestCases(1); }
+      // 不自动加载，等待用户输入 token 后再加载
     });
 
     return {

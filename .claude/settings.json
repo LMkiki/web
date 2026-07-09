@@ -29,7 +29,11 @@
       "PowerShell(Stop-Process -Force -ErrorAction SilentlyContinue)",
       "PowerShell(Stop-Process -Id 14864 -Force -ErrorAction SilentlyContinue)",
       "PowerShell(cd d:\\\\作业\\\\web\\\\backend; $env:ADMIN_TOKEN = \"123456\"; python -m uvicorn main:app --host 0.0.0.0 --port 8000 --reload 2>&1)",
-      "PowerShell(Start-Sleep 6; try { $r = Invoke-WebRequest -Uri \"http://127.0.0.1:8000\" -TimeoutSec 5 -UseBasicParsing; \"主页: \" + $r.StatusCode; $r2 = Invoke-WebRequest -Uri \"http://127.0.0.1:8000/api/admin/sessions\" -Headers @{\"X-Admin-Token\"=\"123456\"} -Method GET -UseBasicParsing -TimeoutSec 5; \"管理API: \" + $r2.StatusCode } catch { \"失败: \" + $_.Exception.Message })"
+      "PowerShell(Start-Sleep 6; try { $r = Invoke-WebRequest -Uri \"http://127.0.0.1:8000\" -TimeoutSec 5 -UseBasicParsing; \"主页: \" + $r.StatusCode; $r2 = Invoke-WebRequest -Uri \"http://127.0.0.1:8000/api/admin/sessions\" -Headers @{\"X-Admin-Token\"=\"123456\"} -Method GET -UseBasicParsing -TimeoutSec 5; \"管理API: \" + $r2.StatusCode } catch { \"失败: \" + $_.Exception.Message })",
+      "PowerShell($admin = Invoke-WebRequest -Uri \"http://127.0.0.1:8000/admin\" -UseBasicParsing; \"状态: \" + $admin.StatusCode; \"长度: \" + $admin.Content.Length; $admin.Content.Substring\\(0, 200\\))",
+      "Read(//d/��ҵ/web/**)",
+      "PowerShell($token = \"123456\"; $headers = @{\"X-Admin-Token\"=$token; \"Content-Type\"=\"application/json\"}; try { $r = Invoke-WebRequest -Uri \"http://127.0.0.1:8000/api/admin/sessions?page=1&page_size=20\" -Headers $headers -UseBasicParsing -Method GET; \"会话列表: $\\($r.StatusCode\\)\"; $r.Content.Substring\\(0, [Math]::Min\\(100, $r.Content.Length\\)\\) } catch { \"会话列表错误: $\\($_.Exception.Message\\)\" })",
+      "PowerShell(try { $r = Invoke-WebRequest -Uri \"https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.prod.js\" -TimeoutSec 5 -UseBasicParsing; \"Vue CDN: $\\($r.StatusCode\\) \\($\\($r.Content.Length\\) bytes\\)\" } catch { \"Vue CDN 不可达: \" + $_.Exception.Message })"
     ],
     "additionalDirectories": [
       "d:\\��ҵ\\web\\backend"
