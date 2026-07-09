@@ -12,6 +12,11 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 PARENT_DIR = os.path.dirname(BASE_DIR)
 
 
+@app.get("/")
+def index():
+    return FileResponse(os.path.join(PARENT_DIR, "index.html"))
+
+
 @app.on_event("startup")
 def startup():
     Base.metadata.create_all(bind=get_engine())

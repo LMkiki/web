@@ -5,7 +5,7 @@ from sqlalchemy.orm import sessionmaker
 
 
 def get_engine():
-    url = os.environ.get("DATABASE_URL", "mysql+pymysql://root:root@127.0.0.1:3306/move_car")
+    url = os.environ.get("DATABASE_URL", "mysql+pymysql://root:Yyc060501@127.0.0.1:3306/move_car")
     return create_engine(url, pool_pre_ping=True, pool_recycle=3600)
 
 
